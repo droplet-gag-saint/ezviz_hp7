@@ -48,10 +48,10 @@ def test_v5_fallback_without_key():
 
 def test_channel99_logs_in_with_v6():
     push = channel99.Channel99Push(
-        "user@example.invalid", "secret", "api.example.invalid", {}, lambda s: None,
+        "user@example.invalid", "api.example.invalid", None, {}, lambda s: None,
         lambda m: None,
     )
     push._request = MagicMock(return_value={"publicKey": _PUBLIC})
-    endpoint, password = push._login_password()
+    endpoint, password = push._login_password("secret")
     assert endpoint == "/v3/users/login/v6"
     assert _unwrap(password).split(",")[0] == channel99.hashlib.md5(b"secret").hexdigest()
